@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAPY - Giriş</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div id="loginScreen">
+        <div class="login-content">
+            <h1>C A P Y</h1>
+            <p>Devam etmek için lütfen adını yaz:</p>
+            <input type="text" id="userName" placeholder="Adın nedir?" autofocus>
+            <br>
+            <button id="startBtn">Başla</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const startBtn = document.getElementById('startBtn');
+            const nameInput = document.getElementById('userName');
+
+            function goToIndex() {
+                const name = nameInput.value.trim();
+                if (name === "") {
+                    nameInput.classList.add('input-warning');
+                    setTimeout(() => nameInput.classList.remove('input-warning'), 900);
+                    return;
+                }
+                localStorage.setItem('capyUserName', name);   // isim kaydedildi
+                window.location.href = "/index";
+            }
+
+            startBtn.addEventListener('click', goToIndex);
+            nameInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') goToIndex();
+            });
+        });
+    </script>
+
+</body>
+</html>

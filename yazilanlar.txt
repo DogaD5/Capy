@@ -1,0 +1,5 @@
+[2026-02-21 10:06:37] [DogaD5]: beni dövdü | AI: fiziksel (80%)
+[2026-02-22 09:44:06] [DogaD5]: arkadaşım hergün bana vuruyor | AI: fiziksel (80%)
+[2026-02-22 09:44:39] [DogaD5]: öğretmenim hergün bana hakaret ediyor | AI: sözel (80%)
+[2026-02-22 09:45:09] [DogaD5]: internette tanımadığım birisi sürekli bana mesaj atıyor | AI: dijital (20%)
+[2026-03-08 10:05:00] [DogaD5]: arkadaşım web siteme ddos saldırı yaptı | AI: dijital (80%)

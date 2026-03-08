@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAPY Anti-Bullying</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+</head>
+<body>
+
+    <div id="mainApp" style="width: 100%; text-align: center;">
+        <header>
+            <h1>C A P Y</h1>
+        </header>
+
+        <main>
+            <model-viewer
+                id="capyModel3D"
+                src="{{ url_for('static', filename='capy3D.glb') }}"
+                camera-controls
+                auto-rotate
+                rotation-per-second="20deg"
+                shadow-intensity="1"
+                exposure="0.9"
+                style="width: 340px; height: 340px; margin: 20px auto 30px; display: block;"
+                alt="Döndürülebilir Capy kapibara">
+            </model-viewer>
+
+            <div class="instruction-box" style="margin: 15px auto; max-width: 600px; line-height: 1.6;">
+                <p>Capy'ye bir zorbalık türü söyle ve Capy'nin zorbalık türüne göre tüy rengi değişir;</p>
+                <p>
+                    Eğer <span style="color:#cc0000;font-weight:bold;">sözel zorbalıksa kırmızı</span>,
+                    <span style="color:#d4af37;font-weight:bold;">fiziksel zorbalıksa sarı</span>,
+                    <span style="color:#3366ff;font-weight:bold;">siber zorbalıksa mavi</span> olur.
+                    Capy sana zorbalıkla nasıl başa çıkacağın hakkında tavsiye verir.
+                </p>
+            </div>
+
+            <div class="input-panel">
+                <input type="text" id="userInput" placeholder="Ne oldu? Anlatabilirsin...">
+                <button id="sendBtn">Gönder</button>
+            </div>
+
+            <div id="adviceArea" class="advice-box"></div>
+        </main>
+
+        <footer>
+            <div class="instruction-text">
+                Capy seni her zaman korur. <br>
+                <span style="color:#cc0000;font-weight:bold;">Sözel</span> |
+                <span style="color:#d4af37;font-weight:bold;">Fiziksel</span> |
+                <span style="color:#3366ff;font-weight:bold;">Dijital</span>
+            </div>
+
+            <img 
+                src="{{ url_for('static', filename='Capy.jpg') }}"
+                alt="Capy"
+                class="footer-img"
+                id="capyImage">
+        </footer>
+    </div>
+
+    <script type="module" src="{{ url_for('static', filename='app.js') }}"></script>
+
+</body>
+</html>
